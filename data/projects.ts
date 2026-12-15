@@ -34,6 +34,10 @@ export interface Project {
   // Groot, scherp beeld bovenaan de projectpagina (valt terug op thumbnail)
   heroImage?: string;
   heroPosition?: string;
+  /** Eigen omschrijving voor Google (max ~155 tekens). Anders: begin van description. */
+  seoDescription?: string;
+  /** Soort werk in de paginatitel, bv. "short-form content". Anders afgeleid van type/tags. */
+  dienst?: string;
   // Show images as auto-scrolling slider instead of stacked
   imageSlider?: boolean;
 }
@@ -190,9 +194,12 @@ const alleProjecten: Project[] = [
     title: "Social Next Agency",
     type: "video",
     category: "Video",
-    description: "Voor Social Next Agency knip ik lange video's om tot short-form content voor TikTok, Instagram Reels en YouTube Shorts. Een van de klanten waar ik content voor maak is FlevoNautica.\n\nBij het ombouwen van lange naar korte content gaat het vooral om keuzes maken: welk stuk van een video werkt ook zonder de rest van de context? De eerste paar seconden bepalen of iemand blijft kijken, dus die momenten kies ik het zorgvuldigst uit. Strakke montage, goede ondertiteling en gevoel voor wat er op dat moment trending is, maken daarna het verschil.",
+    description: "Voor Social Next Agency knip ik lange video's om tot short-form content voor TikTok, Instagram Reels en YouTube Shorts. Klanten waar ik content voor maak zijn onder andere FlevoNautica en de apps Am I Nuts en Theorio.\n\nBij het ombouwen van lange naar korte content gaat het vooral om keuzes maken: welk stuk van een video werkt ook zonder de rest van de context? De eerste paar seconden bepalen of iemand blijft kijken, dus die momenten kies ik het zorgvuldigst uit. Strakke montage, goede ondertiteling en gevoel voor wat er op dat moment trending is, maken daarna het verschil.",
     thumbnail: "/social-next-agency-thumbnail.webp",
     heroImage: "/hero/social-next-agency.jpg",
+    dienst: "short-form content",
+    seoDescription:
+      "Short-form video's voor Social Next Agency: TikToks, Reels en Shorts voor klanten als FlevoNautica en de apps Am I Nuts en Theorio.",
     featured: false,
     tiktokUrls: [
       "https://www.tiktok.com/@flevonautica/video/7647505162797452576",
@@ -201,6 +208,11 @@ const alleProjecten: Project[] = [
       "https://www.tiktok.com/@flevonautica/video/7653035915811523872",
       "https://www.tiktok.com/@flevonautica/video/7652658822967774496",
       "https://www.tiktok.com/@flevonautica/video/7651922264752934177",
+      "https://www.tiktok.com/@theorio.app/video/7718005494622735649",
+      "https://www.tiktok.com/@theorio.app/video/7708771676829306144",
+      "https://www.tiktok.com/@theorio.app/video/7719161719339109671",
+      "https://www.tiktok.com/@aminuts.app/video/7696451622901222689",
+      "https://www.tiktok.com/@aminuts.app/video/7712793288243432737",
     ],
   },
   {

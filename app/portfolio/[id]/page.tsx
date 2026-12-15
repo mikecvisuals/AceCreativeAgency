@@ -26,6 +26,7 @@ function kortAf(tekst: string, max: number) {
 
 /** Korte omschrijving van het soort werk, voor in de paginatitel. */
 function dienstVoor(p: (typeof projects)[number]) {
+  if (p.dienst) return p.dienst;
   if (p.category === "Foto") return "fotografie";
   if (p.category === "Video & Foto") return "video & fotografie";
   if (p.tags?.includes("productie")) return "videoproductie";
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((p) => p.id === id);
   if (!project) return {};
 
-  const description = kortAf(project.description.split("\n\n")[0], 155);
+  const description = project.seoDescription ?? kortAf(project.description.split("\n\n")[0], 155);
   const url = `https://acecreativeagency.nl/portfolio/${project.id}`;
   const titel = `${project.title}: ${dienstVoor(project)}`;
   const beeld = project.heroImage ?? project.thumbnail;
