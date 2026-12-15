@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ScrollReveal from "@/components/ui/scroll-reveal";
-import TeamGrid from "@/components/ui/team-grid";
+import Lines from "@/components/site/Lines";
+import Band from "@/components/site/Marquee";
+import { Pijl } from "@/components/site/icons";
 
 export const metadata: Metadata = {
-  title: "Over Mike Bogers — Video Editor & Content Creator",
+  title: "Over Mike Bogers, video editor",
   description:
-    "Mike Bogers is oprichter van Ace Creative Agency in Roosendaal. Video editor en content creator met ervaring bij BNNVARA en ITV Studios. Gespecialiseerd in short-form video, fotografie en social media.",
+    "Mike Bogers is oprichter van Ace Creative Agency in Roosendaal. Video editor en content creator met ervaring bij BNNVARA en ITV Studios.",
   alternates: { canonical: "https://acecreativeagency.nl/about" },
   openGraph: {
-    title: "Over Mike Bogers — Video Editor & Content Creator | Ace Creative Agency",
+    title: "Over Mike Bogers, video editor uit Roosendaal | Ace Creative Agency",
     description:
       "Mike Bogers — oprichter van Ace Creative Agency in Roosendaal. Video editor en content creator met ervaring bij BNNVARA en ITV Studios.",
     url: "https://acecreativeagency.nl/about",
+    images: [{ url: "/hero/mike-bogers.jpg", alt: "Mike Bogers aan het werk tijdens een tv-productie" }],
   },
 };
 
@@ -29,123 +31,152 @@ const personSchema = {
     "Video editor en content creator gespecialiseerd in short form video, fotografie en social media content. Eerder werkzaam bij BNNVARA en ITV Studios.",
 };
 
+const aanpak = [
+  {
+    titel: "Eerst een gesprek",
+    tekst: "Wat wil je vertellen, aan wie, en waarom nu? Elk project begint met die vragen, niet met de camera.",
+  },
+  {
+    titel: "Een concept dat bij jou past",
+    tekst: "Vanuit die antwoorden bouwen we een idee dat past bij jouw merk of kanaal, niet bij een sjabloon.",
+  },
+  {
+    titel: "Maken en monteren",
+    tekst: "Filmen, fotograferen, monteren. Wat het project nodig heeft, met oog voor tempo en de eerste seconden.",
+  },
+  {
+    titel: "Betrokken tot de oplevering",
+    tekst: "Geen losse freelancer die verdwijnt na de opnamedag, maar iemand die het hele traject bewaakt.",
+  },
+];
+
+const team = [
+  { src: "/mike-bogers-team.jpg", naam: "Mike Bogers", rol: "Eigenaar, editor & content creator", pos: "center top" },
+  { src: "/denise-wuijster-thumbnail.jpg", naam: "Denise Wuijster", rol: "Editor", pos: "center" },
+];
+
 export default function AboutPage() {
   return (
-    <div style={{ paddingTop: "140px", paddingBottom: "96px", paddingLeft: "24px", paddingRight: "24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
-      {/* Header */}
-      <ScrollReveal>
-        <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#555", marginBottom: "16px" }}>Over ons</p>
-        <h1 style={{ fontSize: "clamp(2rem, 8vw, 4rem)", fontWeight: 600, color: "#F3F5F5", lineHeight: 1.1, marginBottom: "24px", maxWidth: "640px" }}>
-          Wij geloven in de{" "}
-          <span style={{ color: "#C8A968" }}>kracht van beeld.</span>
-        </h1>
-        <p style={{ fontSize: "17px", color: "#7A7A7A", lineHeight: 1.7, maxWidth: "560px", marginBottom: "80px" }}>
-          Ace Creative Agency is een creatief bureau in Roosendaal,
-          gespecialiseerd in videoproductie en fotografie voor merken,
-          content creators en influencers door heel Nederland.
-        </p>
-      </ScrollReveal>
+      <section className="pagina-kop">
+        <div className="kader">
+          <p className="eyebrow" data-reveal>Over Ace</p>
+          <Lines as="h1" className="h-xl" lines={["Ik ben Mike.", <>Dit is Ace<span className="dot">.</span></>]} />
+          <p className="lead" data-reveal style={{ marginTop: 32, "--d": 250 } as React.CSSProperties}>
+            Ace Creative Agency is een creatief bureau in Roosendaal. We maken video en foto voor merken, content creators
+            en influencers door heel Nederland.
+          </p>
+        </div>
+      </section>
 
-      {/* Two column */}
-      <ScrollReveal delay={0.1}>
-        <div className="grid md:grid-cols-2" style={{ gap: "48px", marginBottom: "80px", width: "100%", maxWidth: "800px" }}>
-          <div style={{ textAlign: "left" }}>
-            <h2 style={{ fontSize: "18px", fontWeight: 600, color: "#F3F5F5", marginBottom: "16px" }}>Onze aanpak</h2>
-            <p style={{ color: "#7A7A7A", lineHeight: 1.7, marginBottom: "16px", fontSize: "15px" }}>
-              Elk project begint met een gesprek: wat wil je vertellen, aan
-              wie, en waarom nu? Vanuit die antwoorden bouwen we een concept
-              dat past bij jouw merk, niet bij een sjabloon.
+      <div className="kader">
+        <div className="project-hero" data-reveal="scale" style={{ aspectRatio: "21 / 9" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero/mike-bogers.jpg"
+            alt="Mike Bogers aan het werk tijdens een tv-productie voor ITV Studios"
+            data-parallax="0.05"
+            style={{ objectPosition: "center 22%", transform: "translate3d(0, var(--p, 0px), 0) scale(1.08)" }}
+          />
+        </div>
+      </div>
+
+      {/* Verhaal */}
+      <section className="section">
+        <div className="kader verhaal">
+          <div className="verhaal-kop">
+            <p className="eyebrow" data-reveal style={{ marginBottom: 20 }}>Het ontstaan</p>
+            <Lines className="h-md" lines={["Geen", <>masterplan<span className="dot">.</span></>]} />
+          </div>
+          <div className="verhaal-tekst">
+            <p data-reveal>
+              Ace Creative Agency startte ik in 2020, vlak na mijn afstuderen aan het Grafisch Lyceum in Rotterdam. Er was
+              geen masterplan. Ik nam freelance klussen aan naast een vaste baan en keek gewoon waar het heen ging. Een paar
+              jaar later sta ik er nog steeds, en inmiddels met veel meer overtuiging dan in het begin.
             </p>
-            <p style={{ color: "#7A7A7A", lineHeight: 1.7, fontSize: "15px" }}>
+            <p data-reveal>
+              Die vaste baan was bij BNNVARA, en later bij ITV Studios. Dat liep gewoon naast elkaar: overdag het vak leren
+              binnen de televisiewereld, ernaast &apos;s avonds en in het weekend aan mijn eigen klanten werken. Wat ik bij de
+              een oppikte, gebruikte ik meteen bij de ander.
+            </p>
+            <blockquote data-reveal>
+              <span className="display h-sm" style={{ display: "block", color: "var(--fg)", lineHeight: 1.08 }}>
+                De naam Ace komt niet uit een merknaam-generator. Hij is vernoemd naar mijn zoontje.
+              </span>
+            </blockquote>
+            <p data-reveal>
+              Als ik iets bouw, wil ik dat het zijn naam waardig is. Die eerste freelance klusjes zijn intussen uitgegroeid tot
+              een bureau dat merken, content creators en influencers door heel Nederland helpt met hun verhaal.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <Band woorden={["BNNVARA", "ITV Studios", "NPO Radio 2", "3FM", "Love Island", "Married at First Sight", "Prince Charming"]} terug duur={56} />
+
+      {/* Aanpak */}
+      <section className="section">
+        <div className="kader">
+          <div className="koprij">
+            <Lines className="h-lg" lines={[<>Zo werken we<span className="dot">.</span></>]} />
+            <p className="lead" data-reveal>
               Van pre-productie tot de eindoplevering blijven we betrokken.
-              Geen losse freelancer die verdwijnt na de opnamedag, maar iemand
-              die het hele traject bewaakt.
             </p>
           </div>
-          <div style={{ textAlign: "left" }}>
-            <h2 style={{ fontSize: "18px", fontWeight: 600, color: "#F3F5F5", marginBottom: "16px" }}>Wat we doen</h2>
-            <ul style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-              {[
-                "Video editing",
-                "Fotografie",
-                "Videoproductie",
-                "Social media management",
-              ].map((item) => (
-                <li key={item} style={{ display: "flex", alignItems: "center", gap: "12px", color: "#7A7A7A", fontSize: "15px" }}>
-                  <span style={{ width: "6px", height: "6px", borderRadius: "9999px", backgroundColor: "#C8A968", flexShrink: 0 }} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </ScrollReveal>
-
-      {/* Stats */}
-      <ScrollReveal delay={0.2}>
-        <div className="grid grid-cols-2 md:grid-cols-4" style={{ borderTop: "1px solid #1a1a1a", paddingTop: "64px", gap: "40px", marginBottom: "80px", width: "100%", maxWidth: "800px" }}>
-          {[
-            { number: "100+", label: "Projecten" },
-            { number: "5+", label: "Jaar ervaring" },
-            { number: "50+", label: "Tevreden klanten" },
-            { number: "∞", label: "Passie" },
-          ].map(({ number, label }) => (
-            <div key={label} style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "28px", fontWeight: 600, color: "#C8A968", marginBottom: "8px" }}>{number}</div>
-              <div style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.15em", color: "#555" }}>{label}</div>
-            </div>
-          ))}
-        </div>
-      </ScrollReveal>
-
-      {/* Het ontstaan */}
-      <ScrollReveal delay={0.3} style={{ width: "100%", maxWidth: "800px" }}>
-        <div style={{ borderTop: "1px solid #1a1a1a", paddingTop: "80px", marginBottom: "80px" }}>
-          <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#555", marginBottom: "16px", textAlign: "center" }}>Het ontstaan</p>
-          <h2 style={{ fontSize: "clamp(1.75rem, 5vw, 2.5rem)", fontWeight: 600, color: "#F3F5F5", marginBottom: "48px", textAlign: "center" }}>
-            Hoe <span style={{ color: "#C8A968" }}>Ace Creative Agency</span> ontstond
-          </h2>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px", textAlign: "left" }}>
-            {[
-              "Ace Creative Agency startte ik in 2020, vlak na mijn afstuderen aan het Grafisch Lyceum in Rotterdam. Er was geen masterplan. Ik nam freelance klussen aan naast een vaste baan en keek gewoon waar het heen ging. Een paar jaar later sta ik er nog steeds, en inmiddels met veel meer overtuiging dan in het begin.",
-              "Die vaste baan was bij BNNVARA, en later bij ITV Studios. Dat liep gewoon naast elkaar: overdag het vak leren binnen de televisiewereld, ernaast 's avonds en in het weekend aan mijn eigen klanten werken. Wat ik bij de een oppikte, gebruikte ik meteen bij de ander.",
-              "De naam Ace komt niet uit een merknaam-generator of brainstormsessie. Hij is vernoemd naar mijn zoontje. Als ik iets bouw, wil ik dat het zijn naam waardig is.",
-              "Die eerste freelance klusjes zijn intussen uitgegroeid tot een bureau dat merken, content creators en influencers door heel Nederland helpt met hun verhaal.",
-            ].map((para, i) => (
-              <p key={i} style={{ color: "#7A7A7A", lineHeight: 1.8, fontSize: "15px" }}>{para}</p>
+          <div className="rijen">
+            {aanpak.map((a, i) => (
+              <div className="rij" key={a.titel} data-reveal style={{ "--d": i * 80 } as React.CSSProperties}>
+                <span className="rij-nr">0{i + 1}</span>
+                <h3 className="rij-titel display h-sm">{a.titel}</h3>
+                <p className="rij-tekst">{a.tekst}</p>
+                <span />
+              </div>
             ))}
           </div>
         </div>
-      </ScrollReveal>
+      </section>
 
-      {/* Werk in beeld */}
-      <ScrollReveal delay={0.35} style={{ width: "100%", maxWidth: "1000px", marginBottom: "80px" }}>
-        <h2 style={{ fontSize: "clamp(1.5rem, 4vw, 2rem)", fontWeight: 600, color: "#F3F5F5", marginBottom: "32px", textAlign: "center" }}>
-          Ons <span style={{ color: "#C8A968" }}>Ace Creative Agency</span> Team
-        </h2>
-        <TeamGrid
-          members={[
-            { id: "mike", src: "/mike-bogers-team.jpg", name: "Mike Bogers", role: "Eigenaar, editor & content creator", objectPosition: "center top" },
-            { id: "denise", src: "/denise-wuijster-thumbnail.jpg", name: "Denise Wuijster", role: "Editor" },
-          ]}
-        />
-      </ScrollReveal>
+      {/* Cijfers */}
+      <section className="section-tight">
+        <div className="kader">
+          <div className="cijfers" data-reveal>
+            <div className="cijfer"><b><span data-count="100">100</span><sup>+</sup></b><span>projecten</span></div>
+            <div className="cijfer"><b><span data-count="5">5</span><sup>+</sup></b><span>jaar ervaring</span></div>
+            <div className="cijfer"><b><span data-count="50">50</span><sup>+</sup></b><span>tevreden klanten</span></div>
+            <div className="cijfer"><b>2020</b><span>opgericht</span></div>
+          </div>
+        </div>
+      </section>
 
-      {/* CTA */}
-      <ScrollReveal delay={0.4}>
-        <Link
-          href="/contact"
-          style={{ padding: "14px 32px", fontSize: "16px", fontWeight: 500, backgroundColor: "#C8A968", color: "#000000", borderRadius: "9999px", display: "inline-block" }}
-        >
-          Werk met ons samen
-        </Link>
-      </ScrollReveal>
-    </div>
+      {/* Team */}
+      <section className="section">
+        <div className="kader">
+          <div className="koprij">
+            <Lines className="h-lg" lines={["Het team", <>achter Ace<span className="dot">.</span></>]} />
+            <Link href="/portfolio" className="link-pijl accent" data-reveal>
+              <span>Bekijk ons werk</span>
+              <Pijl size={14} />
+            </Link>
+          </div>
+          <div className="team">
+            {team.map((t, i) => (
+              <figure className="team-kaart" key={t.naam} data-reveal style={{ "--d": i * 150 } as React.CSSProperties}>
+                <div className="team-foto">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.src} alt={`${t.naam} — ${t.rol}`} loading="lazy" style={{ objectPosition: t.pos }} />
+                </div>
+                <figcaption>
+                  <b>{t.naam}</b>
+                  <span>{t.rol}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </>
   );
 }

@@ -31,11 +31,14 @@ export interface Project {
   thumbnailZoom?: number;
   // Thumbnail crop position (e.g. "center 70%")
   thumbnailPosition?: string;
+  // Groot, scherp beeld bovenaan de projectpagina (valt terug op thumbnail)
+  heroImage?: string;
+  heroPosition?: string;
   // Show images as auto-scrolling slider instead of stacked
   imageSlider?: boolean;
 }
 
-export const projects: Project[] = [
+const alleProjecten: Project[] = [
   {
     id: "vetfitmetfleur",
     title: "VetFitMetFleur",
@@ -54,6 +57,7 @@ export const projects: Project[] = [
     category: "Video",
     description: "Ik monteer de YouTube-video's van Marco Spadaro. Elke video moet meteen herkenbaar zijn als iets van hem, dus de montage volgt zijn tempo en manier van praten in plaats van een vast sjabloon.\n\nDe grootste uitdaging bij dit soort content is de kijker vasthouden zonder dat het geforceerd aanvoelt. Dat betekent vooral kijken naar waar een gesprek even inzakt, en daar strak op snijden.",
     thumbnail: "/marco-spadaro-thumbnail.jpeg",
+    heroImage: "/hero/marco-spadaro.jpg",
     thumbnailPosition: "center top",
     thumbnailZoom: 1.15,
     featured: false,
@@ -82,6 +86,8 @@ export const projects: Project[] = [
     category: "Video",
     description: "Voor Raoul (bekend van de Bankzitters) deden we meer dan alleen monteren. We bedachten concepten, dachten mee voor de camera en werkten de video's daarna af tot short-form content voor YouTube en Instagram.\n\nDie combinatie, zelf meedenken over het idee én het eindresultaat monteren, zorgt voor video's die kloppen van begin tot eind.",
     thumbnail: "/raoul-thumbnail.jpg",
+    heroImage: "/hero/raoul.jpg",
+    heroPosition: "center 30%",
     featured: true,
     tags: ["concept"],
     instagramUrl: "https://www.instagram.com/reel/C2zyWXyIOx4/",
@@ -94,7 +100,8 @@ export const projects: Project[] = [
     type: "video",
     category: "Video",
     description: "Voor content creator Hanwe monteer ik zijn YouTube-video's, vooral reactievideo's waarin hij op een kritische en humoristische manier commentaar geeft op tv-programma's als Temptation Island en actuele online trends.\n\nBij dit soort content bepaalt timing alles: een grap die een fractie te laat komt, landt niet. De montage is dus vooral precisiewerk, gericht op tempo en het uitvergroten van de momenten die al grappig zijn in het ruwe materiaal.",
-    thumbnail: "/hanwe-thumbnail.png",
+    thumbnail: "/web/hanwe-thumbnail.jpg",
+    heroImage: "/hero/hanwe.jpg",
     thumbnailPosition: "center top",
     featured: false,
     youtubeIds: ["ga_qEcYUAkQ", "E-sCQVOi4_g", "a4R52r4l8MA", "q4uDFG7tLEg", "GFyefEtWzHQ", "dBqYy1G6eo4", "PqvBNlxc3bk"],
@@ -105,7 +112,8 @@ export const projects: Project[] = [
     type: "video",
     category: "Video",
     description: `Voor Russo werk ik aan de short-form content rond zijn serie "The One Hour Challenge", geknipt voor TikTok, Instagram Reels en YouTube Shorts. De montage volgt het ritme van de serie zelf: snel, met humor en scherpe timing op de grappen.\n\nDaarnaast heb ik twee keer een Spotify Canvas voor hem gemaakt, de loopende visuals die naast een nummer draaien. Die zijn afgestemd op de sound en uitstraling van de track, zodat het ook op Spotify voelt als iets van Russo.`,
-    thumbnail: "/russo-thumbnail.jpg",
+    thumbnail: "/web/russo-thumbnail.jpg",
+    heroImage: "/hero/russo.jpg",
     featured: true,
     instagramPostUrls: [
       "https://www.instagram.com/p/CxNyUBzMlC3/",
@@ -122,6 +130,8 @@ export const projects: Project[] = [
     category: "Video & Foto",
     description: "Voor SDB Coaching deed ik het complete traject: van concept en opname tot montage en oplevering. Ik maakte behind-the-scenes video's en bracht succesverhalen van klanten in beeld, zodat potentiële klanten zien wat coaching bij SDB concreet oplevert.\n\nTijdens de jaarlijkse SDB Coaching Dag schoot ik ook foto's en video's op locatie, van speeches tot spontane momenten tussen deelnemers. Bij dat soort dagen werk je snel en alert: je krijgt maar één kans om een moment vast te leggen.",
     thumbnail: "/sdb-coaching-thumbnail.png",
+    heroImage: "/hero/sdb-coaching.jpg",
+    heroPosition: "center 35%",
     thumbnailZoom: 1.3,
     featured: true,
     tags: ["photo"],
@@ -135,16 +145,16 @@ export const projects: Project[] = [
     ],
     imageSlider: true,
     images: [
-      "/sdb-mik07811.jpg",
-      "/sdb-mik08213.jpg",
-      "/sdb-mik08642.jpg",
-      "/sdb-mik08683.jpg",
-      "/sdb-mik08777.jpg",
-      "/sdb-mik08824.jpg",
-      "/sdb-mik08984.jpg",
-      "/sdb-mik09184.jpg",
-      "/sdb-mik09445.jpg",
-      "/sdb-mik09459.jpg",
+      "/web/sdb-mik07811.jpg",
+      "/web/sdb-mik08213.jpg",
+      "/web/sdb-mik08642.jpg",
+      "/web/sdb-mik08683.jpg",
+      "/web/sdb-mik08777.jpg",
+      "/web/sdb-mik08824.jpg",
+      "/web/sdb-mik08984.jpg",
+      "/web/sdb-mik09184.jpg",
+      "/web/sdb-mik09445.jpg",
+      "/web/sdb-mik09459.jpg",
     ],
   },
   {
@@ -154,9 +164,11 @@ export const projects: Project[] = [
     category: "Video",
     description: "Bij ITV Studios werkte ik zowel in de productie als de post-productie. Ik monteerde beeldmateriaal en promo's, waaronder voor Love Island, en stond op locatie mee te draaien bij opnames.\n\nDaarnaast deed ik media management: het ordenen en beheren van al het opgenomen materiaal, zodat editors en producers altijd snel bij de juiste beelden konden. Ik werkte mee aan bekende programma's als Married at First Sight, Het Perfecte Plaatje, Moordfeest en Prince Charming.",
     thumbnail: "/itv-studios-thumbnail.jpg",
+    heroImage: "/hero/itv-studios.jpg",
+    heroPosition: "center 40%",
     featured: true,
     tags: ["productie"],
-    images: ["/itv-img-1.jpg", "/itv-img-2.jpg", "/itv-img-3.jpg"],
+    images: ["/itv-img-1.jpg", "/itv-img-2.jpg", "/web/itv-img-3.jpg"],
     instagramPostUrls: [
       "https://www.instagram.com/p/CdfaDm_KbvP/",
       "https://www.instagram.com/reel/Cs-9rGBIKx6/",
@@ -169,6 +181,7 @@ export const projects: Project[] = [
     category: "Video",
     description: "Bij BNNVARA werkte ik voornamelijk voor NPO Radio 2 en 3FM, waar ik meedraaide op camera, editing en regie. Een groot deel van het werk bestond uit live boxregistraties: artiesten die in de studio optreden terwijl de uitzending gewoon doorloopt.\n\nDat soort live-werk laat geen ruimte voor een tweede take. Ik deed dan ook het hele traject, van opname tot montage, en stuurde regelmatig zelf de regie aan tijdens de opnames.",
     thumbnail: "/bnnvara-thumbnail.avif",
+    heroImage: "/hero/bnnvara.jpg",
     featured: false,
     youtubeIds: ["YB6hkMIQ5j4", "b1dUQsrF0XY", "x-JMpRKowIM"],
   },
@@ -179,6 +192,7 @@ export const projects: Project[] = [
     category: "Video",
     description: "Voor Social Next Agency knip ik lange video's om tot short-form content voor TikTok, Instagram Reels en YouTube Shorts. Een van de klanten waar ik content voor maak is FlevoNautica.\n\nBij het ombouwen van lange naar korte content gaat het vooral om keuzes maken: welk stuk van een video werkt ook zonder de rest van de context? De eerste paar seconden bepalen of iemand blijft kijken, dus die momenten kies ik het zorgvuldigst uit. Strakke montage, goede ondertiteling en gevoel voor wat er op dat moment trending is, maken daarna het verschil.",
     thumbnail: "/social-next-agency-thumbnail.webp",
+    heroImage: "/hero/social-next-agency.jpg",
     featured: false,
     tiktokUrls: [
       "https://www.tiktok.com/@flevonautica/video/7647505162797452576",
@@ -195,21 +209,23 @@ export const projects: Project[] = [
     type: "photo",
     category: "Foto",
     description: "Naast video doe ik ook gezinsfotografie. Fotografie draait voor mij niet om het perfecte plaatje, maar om het vastleggen van hoe een gezin daadwerkelijk is samen.\n\nTijdens een shoot hou ik het bewust ontspannen: geen opgelegde poses, maar ruimte om gewoon te doen wat jullie normaal ook zouden doen. Wandelen, spelen met de kinderen, even niks. Precies in die momenten ontstaan de beelden die je jaren later nog steeds raken.",
-    thumbnail: "/Gezin Shoot/MIK07997.jpg",
+    thumbnail: "/web/Gezin Shoot/MIK07997.jpg",
+    heroImage: "/hero/gezin.jpg",
+    heroPosition: "center 60%",
     thumbnailPosition: "center 35%",
     featured: false,
     imageSlider: true,
     images: [
-      { src: "/Gezin Shoot/MIK00203.jpeg", objectPosition: "center 25%" },
-      "/Gezin Shoot/MIK00421.jpeg",
-      "/Gezin Shoot/MIK00963.JPG",
-      "/Gezin Shoot/MIK07876.JPG",
-      "/Gezin Shoot/MIK07997.jpg",
-      "/Gezin Shoot/MIK08306.JPG",
-      "/Gezin Shoot/MIK08447 2.JPG",
-      "/Gezin Shoot/MIK09073.JPG",
-      "/Gezin Shoot/MIK09185.JPG",
-      "/Gezin Shoot/MIK09743.jpeg",
+      { src: "/web/Gezin Shoot/MIK00203.jpeg", objectPosition: "center 25%" },
+      "/web/Gezin Shoot/MIK00421.jpeg",
+      "/web/Gezin Shoot/MIK00963.JPG",
+      "/web/Gezin Shoot/MIK07876.JPG",
+      "/web/Gezin Shoot/MIK07997.jpg",
+      "/web/Gezin Shoot/MIK08306.JPG",
+      "/web/Gezin Shoot/MIK08447 2.JPG",
+      "/web/Gezin Shoot/MIK09073.JPG",
+      "/web/Gezin Shoot/MIK09185.JPG",
+      "/web/Gezin Shoot/MIK09743.jpeg",
     ],
   },
   {
@@ -219,11 +235,35 @@ export const projects: Project[] = [
     category: "Video",
     description: "Voor Demi van Thuil monteer ik haar video's en ontwerp ik de thumbnails die erbij horen. Die twee horen voor mij bij elkaar: een thumbnail bepaalt of iemand klikt, de montage bepaalt of ze blijven kijken.\n\nDe thumbnails zijn gericht op een hogere doorklikratio, met een stijl die per video net iets anders is maar wel direct herkenbaar blijft als haar kanaal.",
     thumbnail: "/demi-van-thuil-thumbnail.png",
+    heroImage: "/hero/demi-van-thuil.jpg",
     thumbnailPosition: "75% 30%",
     thumbnailZoom: 1.2,
     featured: false,
     youtubeIds: ["TDQBdMxhlog", "bRf2BQAorng", "PFLzcQXpO8g"],
   },
 ];
+
+// Volgorde op de Werk-pagina (en voor "Volgend project"). Niet genoemd = achteraan.
+const volgorde = [
+  "hanwe",
+  "raoul",
+  "vi-coaching",
+  "russo",
+  "itv-studios",
+  "portrait-series",
+  "landscape-series",
+  "marco-spadaro",
+  "social-next-agency",
+  "demi-van-thuil",
+  "vetfitmetfleur",
+  "product-shoot",
+];
+
+const plek = (id: string) => {
+  const i = volgorde.indexOf(id);
+  return i === -1 ? volgorde.length : i;
+};
+
+export const projects: Project[] = [...alleProjecten].sort((a, b) => plek(a.id) - plek(b.id));
 
 export const featuredProjects = projects.filter((p) => p.featured);

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import VideoEmbed from "@/components/VideoEmbed";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import TikTokEmbed from "@/components/TikTokEmbed";
-import ScrollReveal from "@/components/ui/scroll-reveal";
 import ImageAutoSlider from "@/components/ui/image-auto-slider";
+import Lines from "@/components/site/Lines";
+import { Pijl } from "@/components/site/icons";
+import { platformsVoor, tagsVoor } from "@/lib/project-meta";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -16,25 +17,47 @@ export async function generateStaticParams() {
   return projects.map((p) => ({ id: p.id }));
 }
 
+/** Knipt tekst af op een woordgrens, met … erachter. */
+function kortAf(tekst: string, max: number) {
+  if (tekst.length <= max) return tekst;
+  const stuk = tekst.slice(0, max - 1);
+  return stuk.slice(0, stuk.lastIndexOf(" ")).replace(/[,.;:–-]+$/, "") + "…";
+}
+
+/** Korte omschrijving van het soort werk, voor in de paginatitel. */
+function dienstVoor(p: (typeof projects)[number]) {
+  if (p.category === "Foto") return "fotografie";
+  if (p.category === "Video & Foto") return "video & fotografie";
+  if (p.tags?.includes("productie")) return "videoproductie";
+  if (p.tags?.includes("concept")) return "concept & video editing";
+  return "video editing";
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
   if (!project) return {};
 
-  const description = project.description.split("\n\n")[0].slice(0, 160);
+  const description = kortAf(project.description.split("\n\n")[0], 155);
   const url = `https://acecreativeagency.nl/portfolio/${project.id}`;
+  const titel = `${project.title}: ${dienstVoor(project)}`;
+  const beeld = project.heroImage ?? project.thumbnail;
 
   return {
-    title: project.title,
+    title: titel,
     description,
     alternates: { canonical: url },
     openGraph: {
-      title: `${project.title} — Ace Creative Agency`,
+      title: `${titel} | Ace Creative Agency`,
       description,
       url,
-      images: project.thumbnail
-        ? [{ url: project.thumbnail, alt: project.title }]
-        : [],
+      images: beeld ? [{ url: beeld, alt: project.title }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${titel} | Ace Creative Agency`,
+      description,
+      images: beeld ? [beeld] : [],
     },
   };
 }
@@ -83,228 +106,197 @@ export default async function ProjectPage({ params }: Props) {
     ],
   };
 
+  const index = projects.findIndex((p) => p.id === project.id);
+  const volgende = projects[(index + 1) % projects.length];
+  const alinea = project.description.split("\n\n");
+  const videoAantal = (project.youtubeIds?.length ?? 0) + (project.localVideos?.length ?? 0);
+  const contentAantal =
+    (project.instagramPostUrls?.length ?? 0) +
+    (project.instagramUrl ? 1 : 0) +
+    (project.youtubeShortIds?.length ?? 0) +
+    (project.tiktokUrls?.length ?? 0);
+
   return (
-    <div style={{ paddingTop: "140px", paddingBottom: "96px", paddingLeft: "24px", paddingRight: "24px", display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <div style={{ width: "100%", maxWidth: "800px" }}>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-        {/* Back link */}
-        <ScrollReveal>
-          <Link
-            href="/portfolio"
-            style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#555", textDecoration: "none", marginBottom: "40px" }}
-          >
-            ← Terug naar portfolio
-          </Link>
-        </ScrollReveal>
+      <section className="pagina-kop" style={{ paddingBottom: "clamp(32px, 4vw, 56px)" }}>
+        <div className="kader">
+          <div data-reveal style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16, marginBottom: 28 }}>
+            <Link href="/portfolio" className="link-pijl" style={{ color: "var(--muted)" }}>
+              <span style={{ display: "grid", transform: "rotate(180deg)" }}><Pijl size={14} /></span>
+              <span>Alle projecten</span>
+            </Link>
+            <span className="muted" style={{ fontSize: 13 }}>
+              {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+            </span>
+          </div>
+          <Lines as="h1" className="h-xl" lines={[<>{project.title}<span className="dot">.</span></>]} />
 
-        {/* Header */}
-        <ScrollReveal delay={0.1}>
-          <div style={{ marginBottom: "32px" }}>
-            <div style={{ marginBottom: "16px", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-              <span style={{
-                fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600,
-                padding: "4px 10px", borderRadius: "9999px",
-                backgroundColor: "rgba(200,169,104,0.1)", color: "#C8A968", border: "1px solid rgba(200,169,104,0.2)",
-              }}>
-                {project.type === "video" ? "▶ Video" : "◻ Foto"}
-              </span>
-              {project.type === "video" && project.tags?.includes("photo") && (
-                <span style={{
-                  fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600,
-                  padding: "4px 10px", borderRadius: "9999px",
-                  backgroundColor: "rgba(200,169,104,0.1)", color: "#C8A968", border: "1px solid rgba(200,169,104,0.2)",
-                }}>
-                  ◻ Foto
-                </span>
-              )}
-              {project.tags?.includes("concept") && (
-                <span style={{
-                  fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600,
-                  padding: "4px 10px", borderRadius: "9999px",
-                  backgroundColor: "rgba(200,169,104,0.1)", color: "#C8A968", border: "1px solid rgba(200,169,104,0.2)",
-                }}>
-                  ✦ Concept
-                </span>
-              )}
-              {project.tags?.includes("productie") && (
-                <span style={{
-                  fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600,
-                  padding: "4px 10px", borderRadius: "9999px",
-                  backgroundColor: "rgba(200,169,104,0.1)", color: "#C8A968", border: "1px solid rgba(200,169,104,0.2)",
-                }}>
-                  ◎ Productie
-                </span>
-              )}
+          <dl className="project-meta" data-reveal style={{ "--d": 200 } as React.CSSProperties}>
+            <div>
+              <dt>Type</dt>
+              <dd>{tagsVoor(project).join(", ")}</dd>
             </div>
-            <h1 style={{ fontSize: "clamp(1.75rem, 5vw, 2.5rem)", fontWeight: 600, color: "#F3F5F5", marginBottom: "16px", lineHeight: 1.1 }}>
-              {project.title}
-            </h1>
-            <div style={{ color: "#7A7A7A", lineHeight: 1.7, fontSize: "15px", maxWidth: "600px", display: "flex", flexDirection: "column", gap: "16px" }}>
-              {project.description.split("\n\n").map((para, i) => (
-                <p key={i}>{para}</p>
+            <div>
+              <dt>Platforms</dt>
+              <dd>{platformsVoor(project).join(", ")}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div className="kader">
+        <div className="project-hero project-hero-klein" data-reveal="scale">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.heroImage ?? project.thumbnail}
+            alt={project.title}
+            data-parallax="0.04"
+            style={{
+              objectPosition: project.heroImage ? project.heroPosition ?? "center" : project.thumbnailPosition ?? "center",
+              transform: `translate3d(0, var(--p, 0px), 0) scale(${project.heroImage ? 1.05 : (project.thumbnailZoom ?? 1) * 1.05})`,
+            }}
+          />
+        </div>
+      </div>
+
+      <section className="section-tight">
+        <div className="kader project-tekst">
+          <p className="eyebrow" data-reveal>Over het project</p>
+          <div className="lead-groot">
+            {alinea.map((para, i) => (
+              <p key={i} data-reveal style={{ "--d": i * 100 } as React.CSSProperties}>{para}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="kader" style={{ display: "flex", flexDirection: "column", gap: "clamp(64px, 8vw, 120px)", paddingBottom: "clamp(96px, 11vw, 160px)" }}>
+        {/* Losse video (zonder content-grid) */}
+        {project.youtubeId && (
+          <div className="media-kader r169" data-reveal>
+            <iframe
+              src={`https://www.youtube.com/embed/${project.youtubeId}?rel=0&modestbranding=1`}
+              title={project.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        )}
+
+        {/* Foto's als slider */}
+        {project.images && project.imageSlider && (
+          <div>
+            <h2 className="media-kop display h-sm" data-reveal>
+              <span>Foto&apos;s<sup>{project.images.length}</sup></span>
+            </h2>
+            <div data-reveal>
+              <ImageAutoSlider images={project.images} />
+            </div>
+          </div>
+        )}
+
+        {/* Foto's als raster */}
+        {project.images && !project.imageSlider && (
+          <div>
+            <h2 className="media-kop display h-sm" data-reveal>
+              <span>Beeld<sup>{project.images.length}</sup></span>
+            </h2>
+            <div className="foto-grid">
+              {project.images.map((img, i) => {
+                const src = typeof img === "string" ? img : img.src;
+                return (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={i} src={src} alt={`${project.title} — foto ${i + 1}`} loading="lazy" data-reveal style={{ "--d": i * 80 } as React.CSSProperties} />
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* YouTube (16:9) en eigen video's */}
+        {videoAantal > 0 && (
+          <div>
+            <h2 className="media-kop display h-sm" data-reveal>
+              <span>Video&apos;s<sup>{videoAantal}</sup></span>
+            </h2>
+            {project.youtubeIds?.length ? (
+              <div className="media-grid-16">
+                {project.youtubeIds.map((id, i) => (
+                  <div key={id} className="media-kader r169" data-reveal style={{ "--d": (i % 2) * 100 } as React.CSSProperties}>
+                    <iframe
+                      src={`https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`}
+                      title={`${project.title} — video ${i + 1}`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {project.localVideos?.length ? (
+              <div className="media-grid-916" style={{ marginTop: project.youtubeIds?.length ? 16 : 0 }}>
+                {project.localVideos.map((src, i) => (
+                  <div key={src} className="media-kader r916" data-reveal style={{ "--d": i * 80 } as React.CSSProperties}>
+                    <video src={src} controls playsInline preload="metadata" />
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        )}
+
+        {/* Short-form content */}
+        {contentAantal > 0 && (
+          <div>
+            <h2 className="media-kop display h-sm" data-reveal>
+              <span>Short-form<sup>{contentAantal}</sup></span>
+            </h2>
+            {project.youtubeShortIds?.length ? (
+              <div className="media-grid-916" style={{ marginBottom: 20 }}>
+                {project.youtubeShortIds.map((id, i) => (
+                  <div key={id} className="media-kader r916" data-reveal style={{ "--d": i * 80 } as React.CSSProperties}>
+                    <iframe
+                      src={`https://www.youtube.com/embed/${id}`}
+                      title={`${project.title} — short ${i + 1}`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            <div className="media-grid-embed">
+              {project.instagramUrl && <InstagramEmbed url={project.instagramUrl} />}
+              {project.instagramPostUrls?.map((url) => (
+                <InstagramEmbed key={url} url={url} />
+              ))}
+              {project.tiktokUrls?.map((url) => (
+                <TikTokEmbed key={url} url={url} />
               ))}
             </div>
           </div>
-        </ScrollReveal>
-
-        {/* Video */}
-        {project.type === "video" && !project.instagramPostUrls?.length && (
-          <ScrollReveal delay={0.2}>
-            <div style={{ marginBottom: "40px" }}>
-              <VideoEmbed youtubeId={project.youtubeId} instagramUrl={project.instagramUrl} />
-            </div>
-          </ScrollReveal>
         )}
-
-        {/* Photos — slider */}
-        {project.images && project.imageSlider && (
-          <ScrollReveal delay={0.2}>
-            <div style={{ marginBottom: "40px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "9999px", backgroundColor: "#C8A968", flexShrink: 0 }} />
-                <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#C8A968", fontWeight: 600 }}>Foto's</p>
-              </div>
-              <ImageAutoSlider images={project.images} />
-            </div>
-          </ScrollReveal>
-        )}
-
-        {/* Photos — stacked */}
-        {project.images && !project.imageSlider && (
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            {project.type === "video" && (
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "8px" }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "9999px", backgroundColor: "#C8A968", flexShrink: 0 }} />
-                <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#C8A968", fontWeight: 600 }}>Foto's</p>
-              </div>
-            )}
-            {project.images.map((img, i) => {
-              const src = typeof img === "string" ? img : img.src
-              return (
-                <ScrollReveal key={i} delay={i * 0.1}>
-                  <img
-                    src={src}
-                    alt={`${project.title} — foto ${i + 1}`}
-                    loading="lazy"
-                    style={{ width: "100%", borderRadius: "12px", objectFit: "cover" }}
-                  />
-                </ScrollReveal>
-              )
-            })}
-          </div>
-        )}
-
-        {/* Regular YouTube videos — landscape 16:9 */}
-        {project.youtubeIds?.length && (
-          <ScrollReveal delay={0.2}>
-            <div style={{ marginTop: "48px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "9999px", backgroundColor: "#C8A968", flexShrink: 0 }} />
-                <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#C8A968", fontWeight: 600 }}>Video's</p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                {project.youtubeIds.map((id) => (
-                  <div key={id} style={{ borderRadius: "12px", overflow: "hidden", background: "#0f0f0f", border: "1px solid #1a1a1a", position: "relative", paddingBottom: "56.25%", height: 0 }}>
-                    <iframe
-                      src={`https://www.youtube.com/embed/${id}`}
-                      style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none", display: "block" }}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-        )}
-
-        {/* Self-hosted videos (not yet published on any platform) */}
-        {project.localVideos?.length && (
-          <ScrollReveal delay={0.2}>
-            <div style={{ marginTop: "48px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "9999px", backgroundColor: "#C8A968", flexShrink: 0 }} />
-                <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#C8A968", fontWeight: 600 }}>Video's</p>
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "16px" }}>
-                {project.localVideos.map((src) => (
-                  <div key={src} style={{ borderRadius: "12px", overflow: "hidden", background: "#0f0f0f", border: "1px solid #1a1a1a", aspectRatio: "9/16" }}>
-                    <video src={src} controls playsInline preload="metadata" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-        )}
-
-        {/* Content grid — Instagram reels/posts + YouTube Shorts + TikTok */}
-        {(project.instagramPostUrls?.length || project.youtubeShortIds?.length || project.tiktokUrls?.length) && (
-          <ScrollReveal delay={0.2}>
-            <div style={{ marginTop: "48px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "9999px", backgroundColor: "#C8A968", flexShrink: 0 }} />
-                <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#C8A968", fontWeight: 600 }}>Content</p>
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "24px", justifyItems: "center" }}>
-
-                {project.instagramUrl && (
-                  <div key="reel" style={{ width: "100%" }}>
-                    <InstagramEmbed url={project.instagramUrl} />
-                  </div>
-                )}
-
-                {project.instagramPostUrls?.map((url) => (
-                  <div key={url} style={{ width: "100%" }}>
-                    <InstagramEmbed url={url} />
-                  </div>
-                ))}
-
-                {project.youtubeShortIds?.map((id) => (
-                  <div key={id} style={{ width: "100%", borderRadius: "12px", overflow: "hidden", background: "#0f0f0f", border: "1px solid #1a1a1a", aspectRatio: "9/16" }}>
-                    <iframe
-                      src={`https://www.youtube.com/embed/${id}`}
-                      width="100%"
-                      height="100%"
-                      style={{ border: "none", display: "block", width: "100%", height: "100%" }}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                ))}
-
-                {project.tiktokUrls?.map((url) => (
-                  <div key={url} style={{ width: "100%" }}>
-                    <TikTokEmbed url={url} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-        )}
-
-        {/* Divider + CTA */}
-        <ScrollReveal delay={0.3}>
-          <div style={{ marginTop: "80px", paddingTop: "40px", borderTop: "1px solid #1a1a1a", textAlign: "center" }}>
-            <p style={{ color: "#7A7A7A", marginBottom: "20px", fontSize: "14px" }}>
-              Interesse in een soortgelijk project?
-            </p>
-            <Link
-              href="/contact"
-              style={{ padding: "14px 32px", fontSize: "15px", fontWeight: 500, backgroundColor: "#C8A968", color: "#000000", borderRadius: "9999px", display: "inline-block", textDecoration: "none" }}
-            >
-              Neem contact op
-            </Link>
-          </div>
-        </ScrollReveal>
       </div>
-    </div>
+
+      <Link href={`/portfolio/${volgende.id}`} className="volgende">
+        <div className="kader">
+          <p className="eyebrow" style={{ marginBottom: 20 }}>Volgend project</p>
+          <p className="display h-xl">
+            {volgende.title}
+            <span className="dot">.</span>
+          </p>
+        </div>
+        <span className="volgende-beeld" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={volgende.thumbnail} alt="" loading="lazy" style={{ objectPosition: volgende.thumbnailPosition }} />
+        </span>
+      </Link>
+    </>
   );
 }
