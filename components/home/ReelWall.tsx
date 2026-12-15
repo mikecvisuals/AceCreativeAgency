@@ -20,6 +20,13 @@ function useApiThumb(api: string, url?: string) {
   return thumb;
 }
 
+const soortVoluit: Record<ReelSlide["type"], string> = {
+  youtube: "YouTube Short",
+  tiktok: "TikTok-video",
+  instagram: "Instagram Reel",
+  local: "Social ad",
+};
+
 function ReelKaart({ slide, onOpen }: { slide: ReelSlide; onOpen: (s: ReelSlide) => void }) {
   const igThumb = useApiThumb("/api/instagram-thumbnail", slide.type === "instagram" ? slide.instagramUrl : undefined);
   const ttThumb = useApiThumb("/api/tiktok-thumbnail", slide.type === "tiktok" && !slide.poster ? slide.tiktokUrl : undefined);
@@ -37,7 +44,7 @@ function ReelKaart({ slide, onOpen }: { slide: ReelSlide; onOpen: (s: ReelSlide)
     <>
       {thumb ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={thumb} alt={`${slide.label} — ${platform}`} loading="lazy" />
+        <img src={thumb} alt={`${soortVoluit[slide.type]} voor ${slide.label}, gemonteerd door Ace Creative Agency`} loading="lazy" />
       ) : (
         <span style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg, #2a2620, #131311)" }} />
       )}
