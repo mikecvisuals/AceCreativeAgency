@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import ProjectCard from "@/components/ProjectCard";
+import TestKnop from "@/components/site/TestKnop";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { projects, ProjectType } from "@/data/projects";
-import ScrollReveal from "@/components/ui/scroll-reveal";
+import Lines from "@/components/site/Lines";
+import { Pijl } from "@/components/site/icons";
+import { tagsVoor } from "@/lib/project-meta";
 
 const filters: { label: string; value: "all" | ProjectType }[] = [
   { label: "Alles", value: "all" },
@@ -13,59 +16,117 @@ const filters: { label: string; value: "all" | ProjectType }[] = [
   { label: "Productie", value: "productie" },
 ];
 
+const past = (value: "all" | ProjectType) => (p: (typeof projects)[number]) =>
+  value === "all" || p.type === value || p.tags?.includes(value);
+
 export default function PortfolioClient() {
   const [active, setActive] = useState<"all" | ProjectType>("all");
-  const filtered = active === "all"
-    ? projects
-    : projects.filter((p) => p.type === active || p.tags?.includes(active));
+  const [hover, setHover] = useState<string | null>(null);
+  const volger = useRef<HTMLDivElement>(null);
+  const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+
+  const filtered = projects.filter(past(active));
+
+  // Preview volgt de cursor met wat vertraging
+  useEffect(() => {
+    let raf = 0;
+    const loop = () => {
+      const p = pos.current;
+      p.x += (p.tx - p.x) * 0.16;
+      p.y += (p.ty - p.y) * 0.16;
+      volger.current?.style.setProperty("--x", `${p.x}px`);
+      volger.current?.style.setProperty("--y", `${p.y}px`);
+      raf = requestAnimationFrame(loop);
+    };
+    const onMove = (e: PointerEvent) => {
+      pos.current.tx = e.clientX;
+      pos.current.ty = e.clientY;
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, []);
 
   return (
-    <div style={{ paddingTop: "140px", paddingBottom: "96px", paddingLeft: "24px", paddingRight: "24px", display: "flex", flexDirection: "column", alignItems: "center", width: "100%", position: "relative", zIndex: 2 }}>
-
-      {/* Header */}
-      <ScrollReveal>
-        <div style={{ textAlign: "center", marginBottom: "48px" }}>
-          <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#555", marginBottom: "16px" }}>Ons werk</p>
-          <h1 style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 600, color: "#F3F5F5" }}>Portfolio</h1>
+    <>
+      <section className="pagina-kop">
+        <div className="kader">
+          <p className="eyebrow" data-reveal>Portfolio</p>
+          <Lines as="h1" className="h-xl" lines={[<>Werk<sup>{projects.length}</sup></>]} />
+          <p className="lead" data-reveal style={{ marginTop: 28, "--d": 200 } as React.CSSProperties}>
+            Edits, producties en shoots voor creators, merken en tv. Ga met je muis over een project voor een voorproefje.
+          </p>
+          <div data-reveal style={{ marginTop: 22, "--d": 300 } as React.CSSProperties}>
+            <TestKnop label="Benieuwd wat we voor je kunnen doen? Doe de social test" />
+          </div>
         </div>
-      </ScrollReveal>
+      </section>
 
-      {/* Filter buttons */}
-      <ScrollReveal delay={0.1} style={{ width: "100%", display: "flex", justifyContent: "center" }}>
-      <div style={{ display: "flex", gap: "8px", marginBottom: "64px", justifyContent: "center", flexWrap: "wrap", maxWidth: "600px" }}>
-        {filters.map(({ label, value }) => (
-          <button
-            key={value}
-            onClick={() => setActive(value)}
+      <section style={{ paddingBottom: "clamp(96px, 11vw, 176px)" }}>
+        <div className="kader">
+          <div className="filters" role="group" aria-label="Filter op type" data-reveal>
+            {filters.map(({ label, value }) => (
+              <button
+                key={value}
+                className="filter"
+                aria-pressed={active === value}
+                onClick={() => setActive(value)}
+              >
+                {label}
+                <sup>{projects.filter(past(value)).length}</sup>
+              </button>
+            ))}
+          </div>
+
+          <div className="rijen" onMouseLeave={() => setHover(null)}>
+            {filtered.map((p, i) => (
+              <Link
+                key={`${active}-${p.id}`}
+                href={`/portfolio/${p.id}`}
+                className="rij werk-rij"
+                data-reveal
+                style={{ "--d": Math.min(i, 6) * 60 } as React.CSSProperties}
+                onMouseEnter={() => setHover(p.id)}
+              >
+                <span className="werk-thumb" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.thumbnail} alt="" loading="lazy" style={{ objectPosition: p.thumbnailPosition }} />
+                </span>
+                <span className="rij-nr">{String(i + 1).padStart(2, "0")}</span>
+                <h2 className="rij-titel display">{p.title}</h2>
+                <span className="werk-meta">
+                  {tagsVoor(p).map((t) => (
+                    <span className="tag" key={t}>{t}</span>
+                  ))}
+                </span>
+                <span className="rij-pijl" aria-hidden="true"><Pijl /></span>
+              </Link>
+            ))}
+          </div>
+
+          {filtered.length === 0 && <p className="muted" style={{ padding: "80px 0" }}>Geen projecten gevonden.</p>}
+        </div>
+      </section>
+
+      <div className={`volger ${hover ? "aan" : ""}`} ref={volger} aria-hidden="true">
+        {projects.map((p) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={p.id}
+            src={p.thumbnail}
+            alt=""
+            loading="lazy"
+            className={hover === p.id ? "actief" : ""}
             style={{
-              padding: "10px 20px",
-              fontSize: "13px",
-              borderRadius: "9999px",
-              border: active === value ? "1px solid #C8A968" : "1px solid #333",
-              backgroundColor: active === value ? "#C8A968" : "transparent",
-              color: active === value ? "#000000" : "#7A7A7A",
-              whiteSpace: "nowrap",
-              cursor: "pointer",
+              objectPosition: p.thumbnailPosition,
+              transform: p.thumbnailZoom ? `scale(${p.thumbnailZoom})` : undefined,
             }}
-          >
-            {label}
-          </button>
+          />
         ))}
       </div>
-      </ScrollReveal>
-
-      {/* Grid */}
-      <ScrollReveal delay={0.2} style={{ width: "100%", maxWidth: "960px" }}>
-      <div style={{ width: "100%", maxWidth: "960px", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "24px" }}>
-        {filtered.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
-      </ScrollReveal>
-
-      {filtered.length === 0 && (
-        <p style={{ textAlign: "center", color: "#555", padding: "80px 0" }}>Geen projecten gevonden.</p>
-      )}
-    </div>
+    </>
   );
 }

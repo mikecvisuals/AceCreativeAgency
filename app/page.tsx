@@ -1,118 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroGeometric } from "@/components/ui/shape-landing-hero";
-import ProjectsCarousel from "@/components/ProjectsCarousel";
-import ScrollReveal from "@/components/ui/scroll-reveal";
-import PortraitVideoSlider from "@/components/ui/portrait-video-slider-client";
-import LandscapeVideoSlider from "@/components/ui/landscape-video-slider-client";
+import Hero, { HeroFeedMobiel } from "@/components/home/Hero";
+import Cases, { type CaseItem } from "@/components/home/Cases";
+import ReelWall from "@/components/home/ReelWall";
+import LongForm, { type LongFormVideo } from "@/components/home/LongForm";
+import Reviews from "@/components/home/Reviews";
+import Band from "@/components/site/Marquee";
+import Lines from "@/components/site/Lines";
+import { Pijl } from "@/components/site/icons";
 import { projects } from "@/data/projects";
+import { credits, reelSlides, reviews } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Ace Creative Agency — Wij vertellen jouw verhaal in beeld",
+    absolute: "Ace Creative Agency — Video, edit & foto uit Roosendaal",
   },
   description:
     "Creatief bureau in Roosendaal voor videoproductie, video editing en fotografie. Actief voor merken, content creators en influencers door heel Nederland.",
   alternates: { canonical: "https://acecreativeagency.nl" },
   openGraph: {
-    title: "Ace Creative Agency — Wij vertellen jouw verhaal in beeld",
+    title: "Ace Creative Agency — Video, edit & foto uit Roosendaal",
     description:
       "Videoproductie, video editing en fotografie voor merken, creators en influencers door heel Nederland.",
     url: "https://acecreativeagency.nl",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Ace Creative Agency, video, edit en foto uit Roosendaal" }],
   },
 };
-
-const testimonials = [
-  {
-    text: "Mike heeft al meerdere shoots voor ons gedaan en we zijn elke keer super tevreden. Hij werkt nauwkeurig, denkt mee en luistert echt naar wat je wilt. Dat maakt het samenwerken heel fijn. Echt een aanrader 😊",
-    name: "Sabrina de Bruijn",
-    role: "SDB Coaching",
-    rating: 5,
-  },
-  {
-    text: "Hele mooie professionele foto's laten maken door Mike tijdens het trainen. De foto's zijn erg gedetailleerd. Ik ben zeer tevreden over het eind resultaat.",
-    name: "Dennis Elst",
-    role: "Google Review",
-    rating: 5,
-  },
-  {
-    text: "Tijdje geleden een gezinsshoot gedaan bij Mike. Er hing een super relaxte sfeer en hij hielp ons ook heel goed met poses etc. De foto's waren uiteindelijk zo ontzettend mooi geworden, dus zeker een aanrader!!",
-    name: "Ashley Timmers",
-    role: "Google Review",
-    rating: 5,
-  },
-  {
-    text: "Wij werken inmiddels al een aantal maanden samen met Mike, bij wie wij onze short-form video edits uit handen geven voor een aantal klanten. Als je iemand zoekt die snel kan schakelen, super flexibel en kwaliteitsgedreven is, dan ben je bij Mike zeker aan het juiste adres!",
-    name: "Robbert Groot",
-    role: "Social Next Agency",
-    rating: 5,
-  },
-  {
-    text: "Sinds een paar maanden werk ik met ACE samen en ik ben er heel tevreden over! Snelle communicatie, denkt goed mee en levert alles op tijd aan. Erg fijn!",
-    name: "Fleur Hogenkamp",
-    role: "VetFitMetFleur",
-    rating: 5,
-  },
-];
-
-function ReviewCard({ text, name, role, rating }: { text: string; name: string; role: string; rating: number }) {
-  return (
-    <div style={{ flex: "1 1 260px", padding: "24px", borderRadius: "16px", border: "1px solid rgba(255,255,255,0.08)", backgroundColor: "#0a0a0a" }}>
-      <div style={{ display: "flex", gap: "2px", marginBottom: "12px" }}>
-        {Array.from({ length: rating }).map((_, s) => (
-          <svg key={s} width="13" height="13" viewBox="0 0 24 24" fill="#C8A968"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg>
-        ))}
-      </div>
-      <p style={{ fontSize: "14px", color: "#A0A0A0", lineHeight: 1.65, marginBottom: "16px" }}>&ldquo;{text}&rdquo;</p>
-      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        <div style={{ width: "36px", height: "36px", borderRadius: "9999px", backgroundColor: "#1a1a1a", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: 600, color: "#C8A968", flexShrink: 0 }}>
-          {name.charAt(0)}
-        </div>
-        <div>
-          <p style={{ fontSize: "13px", fontWeight: 600, color: "#F3F5F5" }}>{name}</p>
-          <p style={{ fontSize: "12px", color: "#555" }}>{role}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function TestimonialsSection() {
-  return (
-    <section style={{ width: "100%", padding: "80px 0", backgroundColor: "#000", position: "relative", zIndex: 2 }}>
-      <div style={{ textAlign: "center", marginBottom: "48px", padding: "0 24px" }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "4px 14px", borderRadius: "9999px", border: "1px solid #333", marginBottom: "20px" }}>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="#C8A968">
-            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-          </svg>
-          <span style={{ fontSize: "11px", color: "#7A7A7A", letterSpacing: "0.2em", textTransform: "uppercase" }}>Reviews</span>
-        </div>
-        <h2 style={{ fontSize: "clamp(1.5rem, 4vw, 2rem)", fontWeight: 600, color: "#F3F5F5", marginBottom: "12px" }}>
-          Wat klanten over ons <span style={{ color: "#C8A968" }}>zeggen</span>
-        </h2>
-        <p style={{ fontSize: "14px", color: "#555", maxWidth: "400px", margin: "0 auto" }}>
-          Beoordeeld met een gemiddelde van 5 sterren op Google
-        </p>
-      </div>
-
-      {/* Mobile: horizontale scroll */}
-      <div className="flex md:hidden" style={{ overflowX: "auto", gap: "12px", padding: "0 24px 8px", scrollbarWidth: "none" }}>
-        {testimonials.map((t, i) => (
-          <div key={i} style={{ flexShrink: 0, width: "270px" }}>
-            <ReviewCard {...t} />
-          </div>
-        ))}
-      </div>
-
-      {/* Desktop: 3 kaarten naast elkaar */}
-      <div className="hidden md:flex" style={{ gap: "16px", padding: "0 48px", maxWidth: "1100px", margin: "0 auto" }}>
-        {testimonials.map((t, i) => (
-          <ReviewCard key={i} {...t} />
-        ))}
-      </div>
-    </section>
-  );
-}
 
 const aggregateRatingSchema = {
   "@context": "https://schema.org",
@@ -199,7 +112,7 @@ const faqSchema = {
       name: "Welke diensten biedt Ace Creative Agency aan?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Wij bieden videoproductie, professionele video editing, fotografie (portret, sport, bedrijf) en social media management aan. Ook short-form video voor YouTube Shorts, TikTok en Instagram Reels behoort tot ons specialisme.",
+        text: "Wij bieden videoproductie, professionele video editing, fotografie (portret, sport, bedrijf) en social media management aan. Ook short-form video voor YouTube Shorts, TikTok en Instagram Reels en long-form YouTube-video's horen tot ons specialisme.",
       },
     },
     {
@@ -213,144 +126,198 @@ const faqSchema = {
   ],
 };
 
+
+const uitgelicht: { id: string; video?: string; poster?: string }[] = [
+  { id: "hanwe" },
+  { id: "raoul" },
+  { id: "vi-coaching", video: "/videos/vi-coaching/VICOACHING_SEPTEMBER_AD4_V2.mp4", poster: "/vi-coaching-ad4-thumbnail.jpg" },
+  { id: "russo" },
+  { id: "itv-studios", poster: "/itv-img-1.jpg" },
+  { id: "portrait-series", poster: "/web/sdb-mik08824.jpg" },
+];
+
+const langeVideos: LongFormVideo[] = [
+  { youtubeId: "E-sCQVOi4_g", titel: "VROUWEN zijn GESCHOKT door wat ze zien... #8", kanaal: "Hanwe", project: "hanwe" },
+  { youtubeId: "x-H8C4LtNmI", titel: "Blind daten met relatietherapeut", kanaal: "Marco Spadaro", project: "marco-spadaro" },
+  { youtubeId: "C03HgITyxGk", titel: "Snelle mealprep voor vetverlies, Yap&Prep afl. 1", kanaal: "Vet Fit met Fleur", project: "vetfitmetfleur" },
+  { youtubeId: "TDQBdMxhlog", titel: "Back on track na de vakantie als gymgirl", kanaal: "Demi van Thuil", project: "demi-van-thuil" },
+];
+
+const diensten = [
+  {
+    titel: "Video editing",
+    tekst: "Short-form voor TikTok, Reels en Shorts, en long-form YouTube-video's. Tempo, timing en een opening waardoor mensen blijven kijken. Ondertiteling en thumbnails horen erbij.",
+    beeld: "/vetfitmetfleur-thumbnail.jpg",
+  },
+  {
+    titel: "Videoproductie",
+    tekst: "Van concept tot oplevering. Op locatie, in de studio of live, met de ervaring van producties voor BNNVARA en ITV Studios.",
+    beeld: "/itv-img-1.jpg",
+  },
+  {
+    titel: "Fotografie",
+    tekst: "Events, sport, bedrijven en gezinnen. Ontspannen shoots zonder opgelegde poses, zodat de foto's echt voelen.",
+    beeld: "/web/Gezin Shoot/MIK00421.jpeg",
+  },
+  {
+    titel: "Social media",
+    tekst: "Lange video's ombouwen tot korte content en die op het juiste moment online zetten, zodat je kanalen blijven lopen.",
+    beeld: "/flevonautica/7651922264752934177.jpg",
+  },
+];
+
 export default function Home() {
-  const landscapeSlides = projects.flatMap((p) => {
-    const ids = p.youtubeIds ?? (p.youtubeId ? [p.youtubeId] : []);
-    return ids.map((youtubeId) => ({ youtubeId, projectTitle: p.title, projectId: p.id }));
+  const cases: CaseItem[] = uitgelicht.flatMap(({ id, video, poster }) => {
+    const p = projects.find((x) => x.id === id);
+    return p ? [{ ...p, video, poster }] : [];
   });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRatingSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      {/* Hero */}
-      <HeroGeometric
-        badge="Editor & Content Creator"
-        title1="Wij vertellen"
-        title2="jouw verhaal in beeld."
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRatingSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      {/* Services strip */}
-      <section style={{ width: "100%", borderTop: "1px solid #1a1a1a", padding: "64px 24px", display: "flex", flexDirection: "column", alignItems: "center", position: "relative", zIndex: 2, backgroundColor: "#000" }}>
-        <div style={{ width: "100%", maxWidth: "960px" }}>
-          <ScrollReveal>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "32px" }}>
-              {[
-                { label: "Edit", icon: "◈" },
-                { label: "Foto", icon: "◎" },
-                { label: "Video", icon: "◉" },
-                { label: "Social Media Management", icon: "♡" },
-              ].map(({ label, icon }) => (
-                <div key={label} style={{ textAlign: "center" }}>
-                  <div style={{ fontSize: "22px", color: "#C8A968", marginBottom: "12px" }}>{icon}</div>
-                  <p style={{ fontSize: "13px", color: "#7A7A7A" }}>{label}</p>
-                </div>
-              ))}
-            </div>
-          </ScrollReveal>
+      <Hero />
+      <HeroFeedMobiel />
+
+      <Band woorden={["Short-form", "YouTube edits", "Thumbnails", "Videoproductie", "Fotografie", "Spotify Canvas", "Live registratie"]} />
+
+      {/* Credits */}
+      <section className="section-tight">
+        <div className="kader credits">
+          <p className="eyebrow" data-reveal>Gewerkt met en voor</p>
+          <ul className="credits-namen" data-reveal style={{ "--d": 100 } as React.CSSProperties}>
+            {credits.map((c) => (
+              <li key={c.naam}>{c.id ? <Link href={`/portfolio/${c.id}`}>{c.naam}</Link> : c.naam}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Projects carousel */}
-      <section style={{ width: "100%", padding: "48px 0 96px", position: "relative", zIndex: 2, backgroundColor: "#000", overflowX: "hidden" }}>
-        <ScrollReveal>
-          <div style={{ textAlign: "center", marginBottom: "32px", padding: "0 24px" }}>
-            <h2 style={{ fontSize: "22px", fontWeight: 600, color: "#F3F5F5", marginBottom: "12px" }}>
-              Projecten
-            </h2>
-            <Link href="/portfolio" style={{ fontSize: "13px", color: "#555", textDecoration: "none" }}>
-              Alles bekijken →
-            </Link>
+      {/* Uitgelicht werk */}
+      <section className="section rule">
+        <div className="kader">
+          <div className="koprij">
+            <Lines className="h-lg" lines={["Werk waar we", <>trots op zijn<span className="dot">.</span></>]} />
+            <div data-reveal style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 14, maxWidth: 360 }}>
+              <p className="muted">Van tv-producties voor BNNVARA en ITV tot shorts voor bekende creators.</p>
+              <Link href="/portfolio" className="link-pijl accent">
+                <span>Alle {projects.length} projecten</span>
+                <Pijl size={14} />
+              </Link>
+            </div>
           </div>
-        </ScrollReveal>
-        <ScrollReveal delay={0.1}>
-          <ProjectsCarousel />
-        </ScrollReveal>
+          <Cases items={cases} />
+        </div>
       </section>
 
-      {/* Portrait video slider */}
-      <section style={{ width: "100%", padding: "80px 0", backgroundColor: "#000", position: "relative", zIndex: 2 }}>
-        <ScrollReveal>
-          <div style={{ textAlign: "center", marginBottom: "48px", padding: "0 24px" }}>
-            <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#555", marginBottom: "12px" }}>Short-form content</p>
-            <h2 style={{ fontSize: "clamp(1.5rem, 4vw, 2rem)", fontWeight: 600, color: "#F3F5F5" }}>
-              Ons <span style={{ color: "#C8A968" }}>werk</span> in beeld
-            </h2>
+      {/* Cijfers */}
+      <section className="section-tight">
+        <div className="kader">
+          <div className="cijfers" data-reveal>
+            <div className="cijfer"><b><span data-count="100">100</span><sup>+</sup></b><span>projecten opgeleverd</span></div>
+            <div className="cijfer"><b><span data-count="5">5</span><sup>+</sup></b><span>jaar ervaring</span></div>
+            <div className="cijfer"><b><span data-count="50">50</span><sup>+</sup></b><span>tevreden klanten</span></div>
+            <div className="cijfer"><b><span data-count="24">24</span><sup>u</sup></b><span>reactietijd</span></div>
           </div>
-        </ScrollReveal>
-        <PortraitVideoSlider
-          slides={[
-            { type: "youtube", youtubeId: "xRICVIOfsfo", label: "Raoul" },
-            { type: "tiktok", tiktokUrl: "https://www.tiktok.com/@flevonautica/video/7647505162797452576", poster: "/flevonautica/7647505162797452576.jpg", label: "FlevoNautica" },
-            { type: "instagram", instagramUrl: "https://www.instagram.com/reel/C4N_T_ct1r6/", label: "Russo" },
-            { type: "instagram", instagramUrl: "https://www.instagram.com/reel/DVGx89sDBm1/", label: "SDB Coaching" },
-            { type: "local", src: "/videos/vi-coaching/VICOACHING_SEPTEMBER_AD1_V2.mp4", poster: "/vi-coaching-ad1-thumbnail.jpg", label: "VI Coaching" },
-            { type: "youtube", youtubeId: "TJnhf092bL4", label: "Raoul" },
-            { type: "tiktok", tiktokUrl: "https://www.tiktok.com/@flevonautica/video/7647846376432291104", poster: "/flevonautica/7647846376432291104.jpg", label: "FlevoNautica" },
-            { type: "instagram", instagramUrl: "https://www.instagram.com/reel/C0ep7YzsR_d/", label: "Russo" },
-            { type: "instagram", instagramUrl: "https://www.instagram.com/reel/DTXVAqdjLRf/", label: "SDB Coaching" },
-            { type: "local", src: "/videos/vi-coaching/VICOACHING_SEPTEMBER_AD2_V2.mp4", poster: "/vi-coaching-ad2-thumbnail.jpg", label: "VI Coaching" },
-            { type: "youtube", youtubeId: "ZUcQNLzgpso", label: "Raoul" },
-            { type: "tiktok", tiktokUrl: "https://www.tiktok.com/@flevonautica/video/7650073900973378848", poster: "/flevonautica/7650073900973378848.jpg", label: "FlevoNautica" },
-            { type: "instagram", instagramUrl: "https://www.instagram.com/reel/Cwhz8efsXOT/", label: "Russo" },
-            { type: "instagram", instagramUrl: "https://www.instagram.com/reel/DP5yRypjL6e/", label: "SDB Coaching" },
-            { type: "local", src: "/videos/vi-coaching/VICOACHING_SEPTEMBER_AD3_V2.mp4", poster: "/vi-coaching-ad3-thumbnail.jpg", label: "VI Coaching" },
-            { type: "youtube", youtubeId: "eS3QtcZDdsw", label: "Raoul" },
-            { type: "tiktok", tiktokUrl: "https://www.tiktok.com/@flevonautica/video/7653035915811523872", poster: "/flevonautica/7653035915811523872.jpg", label: "FlevoNautica" },
-            { type: "instagram", instagramUrl: "https://www.instagram.com/reel/DYwesi9MMGu/", label: "SDB Coaching" },
-            { type: "youtube", youtubeId: "bSVjcv0-zXY", label: "Raoul" },
-            { type: "local", src: "/videos/vi-coaching/VICOACHING_SEPTEMBER_AD4_V2.mp4", poster: "/vi-coaching-ad4-thumbnail.jpg", label: "VI Coaching" },
-            { type: "tiktok", tiktokUrl: "https://www.tiktok.com/@flevonautica/video/7652658822967774496", poster: "/flevonautica/7652658822967774496.jpg", label: "FlevoNautica" },
-            { type: "instagram", instagramUrl: "https://www.instagram.com/reel/DWOXj97sLyn/", label: "SDB Coaching" },
-            { type: "tiktok", tiktokUrl: "https://www.tiktok.com/@flevonautica/video/7651922264752934177", poster: "/flevonautica/7651922264752934177.jpg", label: "FlevoNautica" },
-          ]}
-        />
+        </div>
       </section>
 
-      {/* Landscape video slider */}
-      <section style={{ width: "100%", padding: "80px 0", backgroundColor: "#000", position: "relative", zIndex: 2 }}>
-        <ScrollReveal>
-          <div style={{ textAlign: "center", marginBottom: "48px", padding: "0 24px" }}>
-            <p style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.3em", color: "#555", marginBottom: "12px" }}>Long-form content</p>
-            <h2 style={{ fontSize: "clamp(1.5rem, 4vw, 2rem)", fontWeight: 600, color: "#F3F5F5" }}>
-              Recent <span style={{ color: "#C8A968" }}>werk</span>
-            </h2>
+      {/* Diensten */}
+      <section className="section">
+        <div className="kader">
+          <div className="koprij">
+            <Lines className="h-lg" lines={[<>Wat we doen<span className="dot">.</span></>]} />
+            <p className="lead" data-reveal>
+              Je kunt ons inhuren voor één onderdeel, of voor alles van idee tot publicatie.
+            </p>
           </div>
-        </ScrollReveal>
-        <LandscapeVideoSlider slides={landscapeSlides} />
+          <div className="rijen">
+            {diensten.map((d, i) => (
+              <Link href="/contact" className="rij" key={d.titel} data-reveal style={{ "--d": i * 80 } as React.CSSProperties}>
+                <span className="rij-nr">0{i + 1}</span>
+                <h3 className="rij-titel display h-sm">{d.titel}</h3>
+                <p className="rij-tekst">{d.tekst}</p>
+                <span className="rij-pijl" aria-hidden="true"><Pijl /></span>
+                <span className="rij-clip" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={d.beeld} alt="" loading="lazy" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* Testimonials */}
-      <TestimonialsSection />
-
-      {/* CTA */}
-      <section style={{ padding: "96px 24px", position: "relative", zIndex: 2, backgroundColor: "#000", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-        <ScrollReveal style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "6px 16px", borderRadius: "9999px", border: "1px solid #333", marginBottom: "32px" }}>
-            <span style={{ width: "6px", height: "6px", borderRadius: "9999px", backgroundColor: "#C8A968", display: "inline-block", flexShrink: 0 }} />
-            <span style={{ fontSize: "12px", color: "#7A7A7A", letterSpacing: "0.2em", textTransform: "uppercase" }}>Editor & Content Creator</span>
+      {/* Reels */}
+      <section className="section rule" style={{ overflow: "hidden" }}>
+        <div className="kader">
+          <div className="koprij">
+            <div>
+              <p className="eyebrow" data-reveal style={{ marginBottom: 20 }}>Short-form</p>
+              <Lines className="h-lg" lines={["Gemaakt om niet", <>weg te swipen<span className="dot">.</span></>]} />
+            </div>
+            <p className="lead" data-reveal>
+              Een greep uit de shorts, reels en ads die we monteerden. Klik om te kijken.
+            </p>
           </div>
-          <h2 style={{ fontSize: "clamp(1.75rem, 4vw, 3rem)", fontWeight: 600, color: "#F3F5F5", marginBottom: "24px", maxWidth: "640px" }}>
-            Klaar om samen iets{" "}
-            <span style={{ color: "#C8A968" }}>moois</span> te maken?
-          </h2>
-          <p style={{ color: "#7A7A7A", marginBottom: "32px", maxWidth: "400px", lineHeight: "1.7" }}>
-            Vertel ons over je project en we nemen snel contact met je op.
-          </p>
-          <Link
-            href="/contact"
-            style={{ padding: "14px 32px", fontSize: "16px", fontWeight: 500, backgroundColor: "#C8A968", color: "#000000", borderRadius: "9999px", display: "inline-block" }}
-          >
-            Stuur een bericht
-          </Link>
-        </ScrollReveal>
+        </div>
+        <div data-reveal style={{ "--d": 150 } as React.CSSProperties}>
+          <ReelWall slides={reelSlides} />
+        </div>
       </section>
+
+      {/* Long-form */}
+      <section className="section">
+        <div className="kader">
+          <div className="koprij">
+            <div>
+              <p className="eyebrow" data-reveal style={{ marginBottom: 20 }}>Long-form</p>
+              <Lines className="h-lg" lines={["En video's die je", <>afkijkt<span className="dot">.</span></>]} />
+            </div>
+            <p className="lead" data-reveal>
+              {"YouTube-video's voor creators. Een verhaal dat blijft lopen, een opbouw die kijkers vasthoudt tot het eind en een thumbnail die de klik oplevert."}
+            </p>
+          </div>
+          <LongForm videos={langeVideos} />
+        </div>
+      </section>
+
+      {/* Over */}
+      <section className="section">
+        <div className="kader over">
+          <div className="over-foto" data-reveal="scale">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/mike-bogers-team.jpg" alt="Mike Bogers, oprichter van Ace Creative Agency" loading="lazy" data-parallax="0.08" style={{ objectPosition: "center top" }} />
+            <span className="over-sticker">
+              <b>Mike Bogers</b>
+              <span>Oprichter, editor &amp; content creator</span>
+            </span>
+          </div>
+          <div className="over-tekst">
+            <p className="eyebrow" data-reveal>Over Ace</p>
+            <Lines className="h-md" lines={["Vernoemd naar", <>mijn zoontje<span className="dot">.</span></>]} />
+            <p data-reveal>
+              De naam Ace komt niet uit een merknaam-generator of brainstormsessie. Hij is vernoemd naar mijn zoontje.{" "}
+              <strong>Als ik iets bouw, wil ik dat het zijn naam waardig is.</strong>
+            </p>
+            <p data-reveal>
+              Ik begon in 2020, vlak na het Grafisch Lyceum in Rotterdam. Overdag leerde ik het vak bij BNNVARA en later ITV
+              Studios, &apos;s avonds werkte ik voor mijn eigen klanten. Inmiddels doen we dat met een klein team voor merken
+              en creators door heel Nederland.
+            </p>
+            <div data-reveal style={{ marginTop: 32 }}>
+              <Link href="/about" className="btn btn-ghost">
+                Lees het hele verhaal
+                <span className="btn-pijl"><Pijl /></span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Reviews reviews={reviews} />
+
     </>
   );
 }

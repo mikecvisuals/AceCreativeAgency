@@ -1,29 +1,36 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Motion from "@/components/site/Motion";
+import Intro from "@/components/site/Intro";
+import SocialTest from "@/components/site/SocialTest";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
 
-const playfair = Playfair_Display({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-display",
+  axes: ["opsz", "wdth"],
 });
+
+// Draait vóór de eerste paint: markeert JS, en bepaalt of de intro getoond wordt
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');var seen=true;try{seen=!!sessionStorage.getItem('ace-intro')}catch(e){}if(location.pathname!=='/'||seen||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-seen')}else{d.classList.add('intro-on')}})();`;
 
 const baseUrl = "https://acecreativeagency.nl";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Ace Creative Agency — Wij vertellen jouw verhaal in beeld",
+    default: "Ace Creative Agency — Video, edit & foto uit Roosendaal",
     template: "%s | Ace Creative Agency",
   },
   description:
-    "Ace Creative Agency is een creatief bureau gespecialiseerd in videoproductie, video editing en fotografie. Wij werken voor merken, content creators en influencers door heel Nederland.",
+    "Creatief bureau in Roosendaal voor video editing, videoproductie en fotografie. Voor merken, content creators en influencers door heel Nederland.",
   keywords: [
     "videoproductie",
     "video editing",
@@ -49,21 +56,17 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     url: baseUrl,
     siteName: "Ace Creative Agency",
-    title: "Ace Creative Agency — Wij vertellen jouw verhaal in beeld",
+    title: "Ace Creative Agency — Video, edit & foto uit Roosendaal",
     description:
       "Creatief bureau voor videoproductie, video editing en fotografie. Wij werken voor merken, content creators en influencers door heel Nederland.",
-    images: [{ url: "/LOGO_WIT%202.PNG", width: 3375, height: 3375, alt: "Ace Creative Agency logo" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Ace Creative Agency, video, edit en foto uit Roosendaal" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ace Creative Agency — Wij vertellen jouw verhaal in beeld",
+    title: "Ace Creative Agency — Video, edit & foto uit Roosendaal",
     description:
       "Creatief bureau voor videoproductie, video editing en fotografie.",
-    images: ["/LOGO_WIT%202.PNG"],
-  },
-  icons: {
-    icon: "/favicon.png",
-    apple: "/favicon.png",
+    images: ["/og.jpg"],
   },
   robots: { index: true, follow: true },
 };
@@ -107,15 +110,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl" className={`${inter.variable} ${playfair.variable}`}>
-      <body style={{ minHeight: "100vh", display: "flex", flexDirection: "column", backgroundColor: "#000000", color: "#F3F5F5" }}>
+    <html lang="nl" className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        <Intro />
         <Navbar />
         <main style={{ flex: 1 }}>{children}</main>
         <Footer />
+        <Motion />
+        <SocialTest />
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );
